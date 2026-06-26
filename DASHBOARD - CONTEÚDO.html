@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard de Conteúdo · Oliveira &amp; Rondelli Advogados · Keepads</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#00CA9E;--green-d:#00a884;--green-soft:#e6faf5;--ink:#0D0D0D;--txt:#0D0D0D;--mute:#6b7280;--line:#e8ebef;--bg:#fff;--panel:#fff;--panel2:#f7f9fb;--red:#ef5b4c;--gold:#b8860b;--graph:#2b302d;--graph-soft:#eef0ef;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Poppins',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:34px 26px 60px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:8px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.logo{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.5px}
+.logo b{color:var(--green)}
+.logo .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-left:1px}
+.tagline{font-size:10px;color:var(--mute);letter-spacing:2px;text-transform:uppercase;border-left:1px solid var(--line);padding-left:12px}
+.head h1{font-size:25px;font-weight:700;letter-spacing:-.5px}
+.head h1 b{color:var(--green-d)}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--green-d);text-transform:uppercase;font-weight:700;margin-bottom:7px}
+.sub{color:var(--mute);font-size:13px;margin-top:5px}
+.tag{font-size:11px;color:var(--green-d);border:1.5px solid var(--green);padding:6px 14px;border-radius:20px;background:var(--green-soft);font-weight:600}
+.tabs{display:flex;gap:6px;margin:24px 0 6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{background:none;border:none;color:var(--mute);font-size:13px;font-weight:600;padding:12px 18px;cursor:pointer;border-bottom:2px solid transparent;transition:.15s;font-family:inherit}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--ink);border-bottom-color:var(--green)}
+.tabnote{font-size:11px;color:var(--mute);font-style:italic;margin-bottom:26px}
+.view{display:none}.view.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.seyebrow{font-size:10.5px;letter-spacing:2.5px;color:var(--ink);text-transform:uppercase;font-weight:700;margin:36px 0 16px;display:flex;align-items:center;gap:14px}
+.seyebrow:first-child{margin-top:4px}
+.seyebrow .n{color:var(--green-d);font-weight:800}
+.seyebrow::after{content:'';flex:1;height:1px;background:var(--line)}
+.concept{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:16px;padding:28px 30px}
+.concept h2{font-size:21px;font-weight:700;line-height:1.34;margin-bottom:12px;letter-spacing:-.3px}
+.concept h2 span{color:var(--green-d)}
+.concept p{color:var(--mute);font-size:13.5px;line-height:1.75}
+.concept strong{color:var(--ink);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(166px,1fr));gap:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(13,13,13,.04);position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}
+.kpi.green::before{background:var(--green)}.kpi.gold::before{background:var(--gold)}.kpi.ink::before{background:var(--ink)}
+.kpi .lbl{font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.kpi .val{font-size:26px;font-weight:800;margin-top:8px;letter-spacing:-.5px;color:var(--ink)}
+.kpi .val.green{color:var(--green-d)}.kpi .val.gold{color:var(--gold)}
+.kpi .meta{font-size:11px;color:var(--mute);margin-top:5px}
+.notebox{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:11px;padding:14px 18px;font-size:12.5px;color:#374151;line-height:1.6;margin:16px 0}
+.notebox strong{color:var(--ink);font-weight:600}
+.notebox.green{border-left-color:var(--green);background:var(--green-soft)}.notebox.green strong{color:var(--green-d)}
+.notebox.warn{border-left-color:var(--red);background:#fdeae7}.notebox.warn strong{color:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 1px 3px rgba(13,13,13,.04)}
+.card h3{font-size:12.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--ink);margin-bottom:4px;font-weight:700}
+.card .h-sub{font-size:11px;color:var(--mute);margin-bottom:18px}
+.chart-box{position:relative;height:260px}
+.fmtrow{display:flex;flex-direction:column;gap:12px}
+.fmt{display:grid;grid-template-columns:96px 1fr 70px;gap:12px;align-items:center}
+.fmt .fl{font-size:12px;font-weight:700;color:var(--ink)}
+.fmt .fl span{display:block;font-size:9.5px;color:var(--mute);font-weight:500}
+.fmt .ftrack{height:24px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.fmt .ffill{height:100%;border-radius:6px;display:flex;align-items:center;padding:0 9px;background:linear-gradient(90deg,var(--green),var(--green-d))}
+.fmt .ffill span{font-size:10.5px;font-weight:700;color:#fff;white-space:nowrap}
+.fmt .fv{text-align:right;font-size:13px;font-weight:800;color:var(--green-d);font-variant-numeric:tabular-nums}
+.fmt .fv span{display:block;font-size:9px;color:var(--mute);font-weight:500}
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.expc{border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.expc.win{background:var(--green-soft);border-color:var(--green)}
+.expc.lose{background:var(--panel2)}
+.expc .et{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.expc.win .et{color:var(--green-d)}.expc.lose .et{color:var(--mute)}
+.expc .ev{font-size:34px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.expc.win .ev{color:var(--green-d)}.expc.lose .ev{color:var(--ink)}
+.expc .es{font-size:11.5px;color:var(--mute);margin-top:4px}
+.expc .ed{font-size:12px;color:#374151;margin-top:12px;line-height:1.5;border-top:1px solid rgba(0,0,0,.06);padding-top:10px}
+.expc .ed b{color:var(--ink)}
+.thbar{display:flex;flex-direction:column;gap:10px}
+.tb-row{display:grid;grid-template-columns:190px 1fr 46px;gap:12px;align-items:center;font-size:12px}
+.tb-track{height:22px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.tb-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--green-d));border-radius:6px}
+.tb-n{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.icard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 1px 3px rgba(13,13,13,.04)}
+.icard h3{font-size:12.5px;text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.icard h3 .ic{width:18px;height:18px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+.icard h3 .ic.g{background:var(--green-soft);color:var(--green-d)}.icard h3 .ic.r{background:#fdeae7;color:var(--red)}
+.ilist{display:flex;flex-direction:column;gap:10px}
+.iitem{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px 15px;border-left:3px solid var(--line)}
+.iitem.win{border-left-color:var(--green)}.iitem.warn{border-left-color:var(--red)}.iitem.att{border-left-color:var(--ink)}
+.itext{font-size:12.5px;color:#374151;line-height:1.6}.itext strong,.itext b{color:var(--ink);font-weight:600}
+.t10{display:flex;flex-direction:column;gap:10px}
+.post{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px 16px}
+.post.boost{border-color:var(--green);background:var(--green-soft)}
+.post .top{display:flex;gap:7px;align-items:center;margin-bottom:5px;flex-wrap:wrap}
+.post .tema{font-size:10px;color:var(--green-d);letter-spacing:.3px;font-weight:600}
+.post .txt{font-size:12px;color:#374151;line-height:1.4}
+.post .met{text-align:right;min-width:108px}
+.post .met .big{font-size:19px;font-weight:800;color:var(--green-d);font-variant-numeric:tabular-nums}
+.post .met .lbl{font-size:9.5px;color:var(--mute);text-transform:uppercase}
+.post .met .sm{font-size:10px;color:var(--mute);margin-top:3px}
+.pill{font-size:10px;padding:3px 9px;border-radius:12px;font-weight:600;white-space:nowrap}
+.p-reel{background:#fdeae7;color:var(--red)}.p-img{background:var(--green-soft);color:var(--green-d)}.p-car{background:#fff4d6;color:var(--gold)}
+.bflag{font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;background:var(--green);color:#fff;padding:2px 7px;border-radius:5px}
+a.lk{color:var(--green-d);text-decoration:none;font-size:11px;font-weight:600}a.lk:hover{text-decoration:underline}
+.conc{background:var(--ink);border-radius:16px;padding:28px 32px}
+.conc h2{font-size:18px;font-weight:700;line-height:1.36;margin-bottom:12px;color:#fff;letter-spacing:-.3px}
+.conc h2 span{color:var(--green)}
+.conc p{font-size:13px;line-height:1.7;color:#c3cac7;margin-bottom:10px}.conc p strong{color:#fff}
+.plan{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.pl{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:14px 16px}
+.pl .pl-t{font-size:9.5px;color:var(--green);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:6px}
+.pl .pl-x{font-size:12px;color:#c3cac7;line-height:1.5}.pl .pl-x b{color:#fff}
+.mhead{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.mhead h2{font-size:22px;font-weight:700;letter-spacing:-.4px}.mhead h2 span{color:var(--green-d)}
+.foot{text-align:center;color:var(--mute);font-size:11px;margin-top:40px;letter-spacing:.4px;border-top:1px solid var(--line);padding-top:24px}
+.foot b{color:var(--green-d)}
+.gap{height:18px}
+@media(max-width:880px){.grid2,.igrid,.exp,.plan{grid-template-columns:1fr}.head h1{font-size:20px}.tb-row{grid-template-columns:130px 1fr 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="brand"><span class="logo">keep<b>ads</b><span class="dot"></span></span><span class="tagline">Performance &amp; Estratégia</span></div>
+      <div class="eyebrow">Análise de Conteúdo · Instagram Orgânico</div>
+      <h1>Dashboard de Conteúdo · <b id="hConta"></b></h1>
+      <div class="sub" id="hSub"></div>
+    </div>
+    <div class="tag" id="hTag">Fev a 24 Jun 2026</div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-v="geral">Visão geral</button>
+    <button class="tab" data-v="fev">Fev</button>
+    <button class="tab" data-v="mar">Mar</button>
+    <button class="tab" data-v="abr">Abr</button>
+    <button class="tab" data-v="mai">Mai</button>
+    <button class="tab" data-v="jun">Jun</button>
+  </div>
+  <div class="tabnote" id="tabNote">Período completo. A tese: o que cresce o perfil não é alcance, é especificidade.</div>
+
+  <div class="view active" id="v-geral"></div>
+  <div class="view" id="v-mes"></div>
+
+  <div class="foot"><b>keepads</b> · Análise de conteúdo orgânico · Oliveira &amp; Rondelli Advogados · Fev a 24 Jun 2026 · Consistência. Disciplina. Resultado.</div>
+</div>
+
+<script>
+const D = {"meta": {"conta": "Oliveira & Rondelli Advogados", "handle": "@oliveiraerondelli", "periodo": "Fev a 24 Jun 2026", "n_posts": 95}, "totais": {"posts": 95, "alcance": 322816, "seg": 180, "org": {"posts": 91, "alcance": 95533, "seg": 36, "er": 5.2}, "boost": {"posts": 4, "alcance": 227283, "seg": 144}}, "fmt_org": {"Reels": {"n": 55, "alcance": 66163, "seg": 32, "efic": 48.4}, "Carrossel": {"n": 20, "alcance": 15469, "seg": 3, "efic": 19.4}, "Imagem": {"n": 16, "alcance": 13901, "seg": 1, "efic": 7.2}}, "temas_org": [{"tema": "Direito do trabalhador", "seg": 10, "n": 35}, {"tema": "Norma e atualidade", "seg": 7, "n": 26}, {"tema": "Direito e data sazonal", "seg": 7, "n": 6}, {"tema": "Institucional e bastidor", "seg": 6, "n": 10}, {"tema": "Acidente de trabalho", "seg": 5, "n": 9}, {"tema": "Outros", "seg": 1, "n": 4}, {"tema": "Empregador específico (CSN)", "seg": 0, "n": 1}], "experimento": {"csn": {"alcance": 142945, "seg": 138, "tx": 0.097}, "gen": {"alcance": 84338, "seg": 6, "tx": 0.007}, "posts": [{"tema": "Empregador específico (CSN)", "mes": "Jun", "alcance": 112891, "seg": 113, "tx": 0.1}, {"tema": "Empregador específico (CSN)", "mes": "Fev", "alcance": 30054, "seg": 25, "tx": 0.083}, {"tema": "Norma e atualidade", "mes": "Mai", "alcance": 47604, "seg": 6, "tx": 0.013}, {"tema": "Direito do trabalhador", "mes": "Jun", "alcance": 36734, "seg": 0, "tx": 0.0}]}, "monthly": [{"key": "fev", "label": "Fev", "tag": "Fev/26", "posts": 19, "alcance": 51824, "alcance_org": 21770, "seg": 42, "seg_org": 17, "seg_boost": 25, "views": 54060, "er": 5.4, "fmt": {"Reels": {"n": 14, "alcance": 18928, "seg": 17, "efic": 89.8}, "Carrossel": {"n": 3, "alcance": 2275, "seg": 0, "efic": 0.0}, "Imagem": {"n": 1, "alcance": 567, "seg": 0, "efic": 0.0}}, "nota": ["", "Melhor mês orgânico do período. Reels de situações concretas do trabalhador puxaram o crescimento."], "analise": [["win", "Melhor mês orgânico do período: 17 seguidores, puxados por Reels de situações concretas do trabalhador (escala de domingo, Carnaval, feriado no comércio)."], ["att", "O que converte aqui é a especificidade da situação, não o volume. Posts com bom compartilhamento e gancho de “você sabia?” performam."], ["win", "O Reels da CSN (impulsionado) trouxe 25 seguidores e já sinalizava o ângulo campeão: falar com o trabalhador de um empregador concreto."]], "top": [{"data": "09/02", "tipo": "Reels", "seg": 25, "alcance": 30054, "compart": 25, "salv": 7, "tema": "Empregador específico (CSN)", "desc": "A CSN vai ser vendida? E os seus direitos trabalhistas, como ficam? Se você trabalha ou trabalhou na CSN e está pre", "link": "https://www.instagram.com/reel/DUi43r2jQ3s/", "boost": true}, {"data": "03/02", "tipo": "Reels", "seg": 5, "alcance": 2147, "compart": 56, "salv": 3, "tema": "Direito do trabalhador", "desc": "Você sabia? A mulher não pode ser escalada para trabalhar dois domingos seguidos. Essa regra já está em vigor, mas ", "link": "https://www.instagram.com/reel/DUT2G-0Eitk/", "boost": false}, {"data": "16/02", "tipo": "Reels", "seg": 3, "alcance": 1847, "compart": 42, "salv": 1, "tema": "Direito e data sazonal", "desc": "Vai trabalhar no Carnaval? Então atenção! Em algumas cidades, o Carnaval é feriado oficial. E isso muda tudo: > pod", "link": "https://www.instagram.com/reel/DU0sEvpjfei/", "boost": false}, {"data": "02/02", "tipo": "Reels", "seg": 3, "alcance": 1516, "compart": 22, "salv": 0, "tema": "Direito e data sazonal", "desc": "Você trabalha no comércio e foi escalado para trabalhar em um feriado? Atenção: isso só é permitido em situações es", "link": "https://www.instagram.com/reel/DURRtKaAV9g/", "boost": false}, {"data": "06/02", "tipo": "Reels", "seg": 2, "alcance": 1316, "compart": 22, "salv": 1, "tema": "Norma e atualidade", "desc": "INSS vai cortar benefício de quem não tiver o novo RG? Calma. Isso é boato! A nova Carteira de Identidade Nacional ", "link": "https://www.instagram.com/reel/DUa7OqrDdDw/", "boost": false}]}, {"key": "mar", "label": "Mar", "tag": "Mar/26", "posts": 24, "alcance": 25378, "alcance_org": 25378, "seg": 8, "seg_org": 8, "seg_boost": 0, "views": 45372, "er": 5.7, "fmt": {"Reels": {"n": 13, "alcance": 16442, "seg": 7, "efic": 42.6}, "Carrossel": {"n": 6, "alcance": 4773, "seg": 1, "efic": 21.0}, "Imagem": {"n": 5, "alcance": 4163, "seg": 0, "efic": 0.0}}, "nota": ["warn", "Muito post (24), pouco seguidor (8). Volume não converte: falta especificidade."], "analise": [["warn", "Orgânico caiu de 17 para 8 seguidores, mesmo com 24 posts publicados, o maior volume do período. Volume de post não traz seguidor."], ["att", "Alcance médio baixo (1.057 por post) e ângulos mais institucionais (time, datas). Falta o gancho de situação concreta que converte."]], "top": [{"data": "17/03", "tipo": "Reels", "seg": 2, "alcance": 2788, "compart": 41, "salv": 1, "tema": "Institucional e bastidor", "desc": "Meses? Nosso time não conhece essa palavra! 😂 Gratidão por cada profissional que escolhe transformar vidas com a ge", "link": "https://www.instagram.com/reel/DWAAn2pTcGD/", "boost": false}, {"data": "04/03", "tipo": "Reels", "seg": 2, "alcance": 1229, "compart": 16, "salv": 0, "tema": "Institucional e bastidor", "desc": "Planejamento! Essa é a palavra para uma mulher de sucesso, que na pensa só no agora, mas no futuro! O futuro que co", "link": "https://www.instagram.com/reel/DVd39aWEWh4/", "boost": false}, {"data": "03/03", "tipo": "Reels", "seg": 1, "alcance": 1280, "compart": 20, "salv": 0, "tema": "Direito do trabalhador", "desc": "A mulher trabalha, cuida de tudo e todos. Mas muitas vezes desconhece os seus direitos, aquilo que dá segurança! O ", "link": "https://www.instagram.com/reel/DVbTE2YFI2Q/", "boost": false}, {"data": "31/03", "tipo": "Reels", "seg": 1, "alcance": 934, "compart": 17, "salv": 0, "tema": "Norma e atualidade", "desc": "Processar o INSS nem sempre é o primeiro passo, mas também não deve ser visto como algo extremo. A ação judicial ex", "link": "https://www.instagram.com/reel/DWkCkvrB__x/", "boost": false}, {"data": "24/03", "tipo": "Reels", "seg": 1, "alcance": 823, "compart": 13, "salv": 0, "tema": "Norma e atualidade", "desc": "A revisão de benefício é um direito que muita gente desconhece. Depois que o INSS concede a aposentadoria ou pensão", "link": "https://www.instagram.com/reel/DWRX2NBBQq5/", "boost": false}]}, {"key": "abr", "label": "Abr", "tag": "Abr/26", "posts": 23, "alcance": 17112, "alcance_org": 17112, "seg": 3, "seg_org": 3, "seg_boost": 0, "views": 29852, "er": 5.2, "fmt": {"Reels": {"n": 12, "alcance": 9879, "seg": 2, "efic": 20.2}, "Carrossel": {"n": 5, "alcance": 3513, "seg": 1, "efic": 28.5}, "Imagem": {"n": 6, "alcance": 3720, "seg": 0, "efic": 0.0}}, "nota": ["warn", "Pior mês orgânico (3 seguidores). Conteúdo genérico não cresce o perfil."], "analise": [["warn", "Pior mês orgânico: 3 seguidores em 23 posts. O alcance médio despencou para 744 por post."], ["att", "Conteúdo disperso e genérico. Sem situação concreta do trabalhador, o post entretém mas não cresce o perfil."]], "top": [{"data": "14/04", "tipo": "Reels", "seg": 2, "alcance": 1360, "compart": 12, "salv": 1, "tema": "Acidente de trabalho", "desc": "Acidentes de trabalho continuam acontecendo, todos os dias. E mesmo os acidentes que parecem “simples”, podem ter i", "link": "https://www.instagram.com/reel/DXIFrJQhZAu/", "boost": false}, {"data": "15/04", "tipo": "Carrossel", "seg": 1, "alcance": 829, "compart": 16, "salv": 0, "tema": "Acidente de trabalho", "desc": "Muita gente passa por um acidente de trabalho e simplesmente segue em frente. A gente sabe: muitas vezes é preciso ", "link": "https://www.instagram.com/p/DXKBVLqji-f/", "boost": false}, {"data": "07/04", "tipo": "Reels", "seg": 0, "alcance": 1380, "compart": 44, "salv": 5, "tema": "Direito do trabalhador", "desc": "Muita gente assiste O Diabo Veste Prada e pensa: “que exagero”. Mas, olhando mais de perto, o filme não é só sobre ", "link": "https://www.instagram.com/reel/DW1a7iIhMJI/", "boost": false}, {"data": "28/04", "tipo": "Reels", "seg": 0, "alcance": 1214, "compart": 22, "salv": 0, "tema": "Acidente de trabalho", "desc": "Têm dias em que o silêncio pesa mais do que qualquer manchete. Entre números e estatísticas, existem histórias inte", "link": "https://www.instagram.com/reel/DXrflLCh8Nh/", "boost": false}, {"data": "20/04", "tipo": "Reels", "seg": 0, "alcance": 1194, "compart": 10, "salv": 0, "tema": "Direito e data sazonal", "desc": "A semana fica com outro ritmo quando tem feriado!😆", "link": "https://www.instagram.com/reel/DXW5QeJBf-b/", "boost": false}]}, {"key": "mai", "label": "Mai", "tag": "Mai/26", "posts": 16, "alcance": 66922, "alcance_org": 19318, "seg": 10, "seg_org": 4, "seg_boost": 6, "views": 57272, "er": 4.5, "fmt": {"Reels": {"n": 10, "alcance": 13067, "seg": 3, "efic": 23.0}, "Carrossel": {"n": 3, "alcance": 3322, "seg": 1, "efic": 30.1}, "Imagem": {"n": 2, "alcance": 2929, "seg": 0, "efic": 0.0}}, "nota": ["", "Orgânico fraco. O mês trouxe o primeiro teste de boost em tema genérico (NR-1): muito alcance, pouco seguidor."], "analise": [["warn", "Orgânico fraco (4 seguidores). O alcance total alto do mês veio do impulsionamento, não do alcance orgânico."], ["att", "Teste revelador: o Reels da NR-1 foi impulsionado, alcançou 47 mil e trouxe só 6 seguidores. Tema genérico, mesmo com verba, não converte."]], "top": [{"data": "28/05", "tipo": "Reels", "seg": 6, "alcance": 47604, "compart": 26, "salv": 3, "tema": "Norma e atualidade", "desc": "A nova NR-1 comecou a valer essa semana e isso muda diretamente a forma como as empresas cuidam da saúde e da segur", "link": "https://www.instagram.com/reel/DY5ZVGVTj4G/", "boost": true}, {"data": "22/05", "tipo": "Reels", "seg": 1, "alcance": 1518, "compart": 27, "salv": 1, "tema": "Acidente de trabalho", "desc": "Mais uma fatalidade que deixou saudade, alertas e reflexões. Acidente de trabalho não pode ser tratado como rotina.", "link": "https://www.instagram.com/reel/DYpeGxJz6f0/", "boost": false}, {"data": "29/05", "tipo": "Carrossel", "seg": 1, "alcance": 1207, "compart": 32, "salv": 2, "tema": "Direito do trabalhador", "desc": "Cansaço, estresse e sobrecarga podem fazer parte da rotina, mas o burnout é um quadro mais profundo, ligado ao esgo", "link": "https://www.instagram.com/p/DY7UT7dFDk7/", "boost": false}, {"data": "14/05", "tipo": "Reels", "seg": 1, "alcance": 971, "compart": 10, "salv": 0, "tema": "Direito do trabalhador", "desc": "Uma discussão no ambiente de trabalho quase terminou em tragédia. O caso deixa um alerta importante sobre segurança", "link": "https://www.instagram.com/reel/DYVVkeAhgeo/", "boost": false}, {"data": "21/05", "tipo": "Reels", "seg": 1, "alcance": 937, "compart": 7, "salv": 0, "tema": "Direito do trabalhador", "desc": "Não permita o assédio moral no seu trabalho. E sim, você pode e deve fazer isso. Conhecendo os seus direitos e esta", "link": "https://www.instagram.com/reel/DYmt8GGBgF2/", "boost": false}]}, {"key": "jun", "label": "Jun", "tag": "Jun/26", "posts": 13, "alcance": 161580, "alcance_org": 11955, "seg": 117, "seg_org": 4, "seg_boost": 113, "views": 100206, "er": 4.9, "fmt": {"Reels": {"n": 6, "alcance": 7847, "seg": 3, "efic": 38.2}, "Carrossel": {"n": 3, "alcance": 1586, "seg": 0, "efic": 0.0}, "Imagem": {"n": 2, "alcance": 2522, "seg": 1, "efic": 39.7}}, "nota": ["green", "O mês que provou a tese: boost no ângulo certo (CSN) explode em seguidor; boost em genérico, não."], "analise": [["win", "O mês do grande teste: o Reels da CSN (impulsionado) trouxe 113 seguidores. O ângulo de empregador concreto é o que cresce o perfil."], ["warn", "No mesmo mês, um post de rescisão (genérico, também impulsionado) trouxe 0 seguidores. A diferença não é a verba, é o ângulo."], ["att", "Orgânico segue baixo (4 seguidores). A oportunidade clara: replicar o ângulo “Você trabalha na [empregador]?” no orgânico e na verba."]], "top": [{"data": "11/06", "tipo": "Reels", "seg": 113, "alcance": 112891, "compart": 37, "salv": 30, "tema": "Empregador específico (CSN)", "desc": "Você trabalha ou já trabalhou na CSN? Esse vídeo é pra você! Muitos trabalhadores desconhecem seus direitos. Horas ", "link": "https://www.instagram.com/reel/DZcfxqdhAic/", "boost": true}, {"data": "11/06", "tipo": "Reels", "seg": 2, "alcance": 2467, "compart": 39, "salv": 1, "tema": "Institucional e bastidor", "desc": "Nem só de processos vive o escritório O&R. O clima de Copa e a torcida pelo hexa já está entre nós! 😆🇧🇷✨ . #trend #", "link": "https://www.instagram.com/reel/DZdOCInB4Kw/", "boost": false}, {"data": "24/06", "tipo": "Imagem", "seg": 1, "alcance": 1725, "compart": 14, "salv": 0, "tema": "Acidente de trabalho", "desc": "Quando um jogador sofre uma lesão, se recupera e volta aos gramados com alguma sequela permanente, ele pode ter dir", "link": "https://www.instagram.com/p/DZ8TdNETqDP/", "boost": false}, {"data": "01/06", "tipo": "Reels", "seg": 1, "alcance": 1650, "compart": 27, "salv": 1, "tema": "Outros", "desc": "Uma única doação pode salvar até quatro vidas. ❤️ Em poucos minutos, você pode transformar o dia, a esperança e a h", "link": "https://www.instagram.com/reel/DZDCoXVBiq1/", "boost": false}, {"data": "05/06", "tipo": "Reels", "seg": 0, "alcance": 36734, "compart": 16, "salv": 3, "tema": "Direito do trabalhador", "desc": "Recebeu a rescisão e não sabe se está tudo certo? Muita gente assina os documentos sem entender exatamente o que es", "link": "https://www.instagram.com/reel/DZNVy2hBRt6/", "boost": true}]}]};
+const fmt=n=>new Intl.NumberFormat('pt-BR').format(Math.round(n));
+const fmtK=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.',',')+'k':''+n;
+const pc={'Reels':'p-reel','Imagem':'p-img','Carrossel':'p-car'};
+const M=D.meta, T=D.totais;
+document.getElementById('hConta').textContent=M.conta;
+document.getElementById('hSub').textContent=M.handle+' · '+M.periodo+' · '+M.n_posts+' publicações';
+
+// ====== VISÃO GERAL ======
+function geral(){
+  const o=T.org, b=T.boost, e=D.experimento;
+  const fmtBars=['Reels','Carrossel','Imagem'].map(tp=>{const f=D.fmt_org[tp];const max=D.fmt_org.Reels.efic||1;
+    return `<div class="fmt"><div class="fl">${tp}<span>${f.n} posts</span></div><div class="ftrack"><div class="ffill" style="width:${Math.max(f.efic/max*100,4)}%"><span>${f.efic} / 100k</span></div></div><div class="fv">${f.seg}<span>seguidores</span></div></div>`;}).join('');
+  const maxT=Math.max(...D.temas_org.map(x=>x.seg))||1;
+  const temas=D.temas_org.filter(x=>x.n>0).map(x=>`<div class="tb-row"><span>${x.tema} <span style="color:var(--mute)">(${x.n})</span></span><div class="tb-track"><div class="tb-fill" style="width:${Math.max(x.seg/maxT*100,3)}%"></div></div><span class="tb-n">${x.seg}</span></div>`).join('');
+  const expPosts=e.posts.map(p=>`<div class="tb-row"><span>${p.tema.replace(' (CSN)','')} <span style="color:var(--mute)">${p.mes}</span></span><div class="tb-track"><div class="tb-fill" style="width:${Math.max(p.seg/113*100,2)}%;${p.seg<10?'background:#cbd5d1':''}"></div></div><span class="tb-n">+${p.seg}</span></div>`).join('');
+
+  document.getElementById('v-geral').innerHTML=`
+  <div class="seyebrow"><span class="n">01</span> A leitura do período</div>
+  <div class="concept">
+    <h2>O que cresce o perfil não é alcance. É <span>especificidade.</span></h2>
+    <p>Quando o conteúdo fala com uma realidade concreta do trabalhador, seja um empregador específico (a CSN) ou uma situação real (trabalhar no feriado, escala de domingo), ele converte em seguidor. Conteúdo jurídico genérico, mesmo quando viraliza, não converte. <strong>O Instagram entrega; quem vira seguidor é a relevância pessoal.</strong></p>
+  </div>
+
+  <div class="seyebrow"><span class="n">02</span> Indicadores do orgânico</div>
+  <div class="kpis">
+    <div class="kpi ink"><div class="lbl">Posts no período</div><div class="val">${o.posts}</div><div class="meta">conteúdo orgânico</div></div>
+    <div class="kpi green"><div class="lbl">Alcance orgânico</div><div class="val green">${fmtK(o.alcance)}</div><div class="meta">média ${fmt(o.alcance/o.posts)}/post</div></div>
+    <div class="kpi green"><div class="lbl">Seguidores (orgânico)</div><div class="val green">${o.seg}</div><div class="meta">atribuídos a posts</div></div>
+    <div class="kpi ink"><div class="lbl">Taxa de engajamento</div><div class="val">${o.er.toFixed(1).replace('.',',')}%</div><div class="meta">engajamento / alcance</div></div>
+    <div class="kpi gold"><div class="lbl">Melhor formato</div><div class="val gold">Reels</div><div class="meta">${D.fmt_org.Reels.seg} dos ${o.seg} seguidores</div></div>
+  </div>
+
+  <div class="seyebrow"><span class="n">03</span> Onde está o crescimento, formato</div>
+  <div class="grid2">
+    <div class="card"><h3>Eficiência por formato</h3><div class="h-sub">Seguidores por 100 mil de alcance, orgânico</div><div class="fmtrow">${fmtBars}</div></div>
+    <div class="card"><h3>Seguidores por mês</h3><div class="h-sub">Orgânico (verde) e o que veio de impulsionamento (cinza)</div><div class="chart-box"><canvas id="chSeg"></canvas></div></div>
+  </div>
+  <div class="notebox"><strong>Reels é o motor.</strong> Carrossel e Imagem servem comunidade e autoridade, mas quase não captam seguidor. Crescimento, neste perfil, é Reels.</div>
+
+  <div class="seyebrow"><span class="n">04</span> Aprendizado, o que o impulsionamento revelou</div>
+  <div class="notebox green"><strong>Um teste A/B sem querer.</strong> 4 posts foram impulsionados no período. Com a mesma alavanca (verba), o resultado mudou conforme o ângulo, e isso vale ouro para decidir onde investir.</div>
+  <div class="exp">
+    <div class="expc win"><div class="et">Verba no ângulo certo (empregador, CSN)</div><div class="ev">+${e.csn.seg}</div><div class="es">seguidores · ${fmtK(e.csn.alcance)} de alcance · ${e.csn.tx.toFixed(3).replace('.',',')}% de conversão</div><div class="ed"><b>Falar com o trabalhador de um empregador concreto converte.</b> É o ângulo para impulsionar.</div></div>
+    <div class="expc lose"><div class="et">Verba em tema genérico (NR-1, rescisão)</div><div class="ev">+${e.gen.seg}</div><div class="es">seguidores · ${fmtK(e.gen.alcance)} de alcance · ${e.gen.tx.toFixed(3).replace('.',',')}% de conversão</div><div class="ed">Mais alcance, quase zero seguidor. <b>Botar verba em genérico é dinheiro jogado fora.</b></div></div>
+  </div>
+  <div class="gap"></div>
+  <div class="card"><h3>Os 4 posts impulsionados, lado a lado</h3><div class="h-sub">Mesma verba, ângulos diferentes. O que muda é a conversão</div><div class="thbar">${expPosts}</div></div>
+
+  <div class="seyebrow"><span class="n">05</span> Tração por ângulo de conteúdo</div>
+  <div class="card"><h3>Seguidores por ângulo, orgânico</h3><div class="h-sub">Qual tipo de conteúdo realmente cresce o perfil sem verba</div><div class="thbar" style="margin-top:4px">${temas}</div></div>
+
+  <div class="seyebrow"><span class="n">06</span> Diagnóstico e plano</div>
+  <div class="igrid">
+    <div class="icard"><h3><span class="ic g">+</span> O que está forte</h3><div class="ilist">
+      <div class="iitem win"><div class="itext"><strong>Achamos a fórmula que converte:</strong> especificidade (empregador ou situação concreta) somada a Reels. Comprovada no pago e no orgânico.</div></div>
+      <div class="iitem win"><div class="itext"><strong>Reels é o motor</strong> em ambos os mundos: 89% dos seguidores orgânicos e 100% dos pagos.</div></div>
+      <div class="iitem win"><div class="itext"><strong>Engajamento orgânico saudável</strong> (${o.er.toFixed(1).replace('.',',')}%). A base curte e compartilha; falta é alcance qualificado.</div></div>
+    </div></div>
+    <div class="icard"><h3><span class="ic r">!</span> O que precisa de ação</h3><div class="ilist">
+      <div class="iitem warn"><div class="itext"><strong>Orgânico estável e baixo.</strong> Sem verba, o perfil quase não cresce. Precisa de método, não de sorte.</div></div>
+      <div class="iitem warn"><div class="itext"><strong>Verba em genérico é desperdício.</strong> Toda mídia futura deve ir para o ângulo específico.</div></div>
+      <div class="iitem att"><div class="itext"><strong>Carrossel e Imagem não captam.</strong> Repensar o papel (autoridade) ou reduzir a favor de Reels.</div></div>
+    </div></div>
+  </div>
+  <div class="gap"></div>
+  <div class="conc">
+    <h2>Achamos o que converte. Agora é <span>transformar a fórmula em sistema.</span></h2>
+    <p>O perfil descobriu, em poucos posts, o que realmente cresce: falar com o trabalhador de um empregador concreto, em Reels. O contraste com os virais genéricos (muito alcance, quase zero seguidor) provou por que funciona. O trabalho agora não é viralizar mais, é <strong>sistematizar a especificidade</strong>, no orgânico e na verba.</p>
+    <div class="plan">
+      <div class="pl"><div class="pl-t">Replicar, orgânico</div><div class="pl-x">Série fixa de Reels sobre situações concretas do trabalhador (escala, feriado, hora extra, acidente).</div></div>
+      <div class="pl"><div class="pl-t">Replicar, pago</div><div class="pl-x">Impulsionar só o ângulo de empregador concreto: série <b>"Você trabalha na [empregador]?"</b> por indústria.</div></div>
+      <div class="pl"><div class="pl-t">Cortar</div><div class="pl-x">Parar de impulsionar conteúdo genérico (NR-1, rescisão solta). O teste provou que não converte.</div></div>
+      <div class="pl"><div class="pl-t">Risco</div><div class="pl-x">Dependência de mídia. Medir o crescimento orgânico mensal como placar de saúde.</div></div>
+    </div>
+  </div>`;
+  renderChartSeg();
+}
+
+// ====== MÊS ======
+function mes(key){
+  const m=D.monthly.find(x=>x.key===key);
+  const best=['Reels','Carrossel','Imagem'].map(t=>[t,m.fmt[t].seg]).sort((a,b)=>b[1]-a[1])[0];
+  let kpis=`
+    <div class="kpi ink"><div class="lbl">Posts no mês</div><div class="val">${m.posts}</div><div class="meta">publicações</div></div>
+    <div class="kpi green"><div class="lbl">Alcance orgânico</div><div class="val green">${fmtK(m.alcance_org)}</div><div class="meta">${m.alcance>m.alcance_org?fmtK(m.alcance)+' c/ impulsionados':'média '+fmt(m.alcance_org/Math.max(m.posts,1))+'/post'}</div></div>
+    <div class="kpi green"><div class="lbl">Seguidores (orgânico)</div><div class="val green">${m.seg_org}</div><div class="meta">do conteúdo orgânico</div></div>`;
+  if(m.seg_boost>0) kpis+=`<div class="kpi gold"><div class="lbl">Via impulsionamento</div><div class="val gold">+${m.seg_boost}</div><div class="meta">posts com verba</div></div>`;
+  kpis+=`<div class="kpi ink"><div class="lbl">Taxa engajamento</div><div class="val">${m.er.toFixed(1).replace('.',',')}%</div><div class="meta">orgânico</div></div>
+    <div class="kpi ink"><div class="lbl">Formato campeão</div><div class="val" style="font-size:21px">${best[0]}</div><div class="meta">${best[1]} seguidores</div></div>`;
+
+  const analise=m.analise.map(a=>`<div class="iitem ${a[0]}"><div class="itext">${a[1]}</div></div>`).join('');
+  const top=m.top.map(p=>`<div class="post ${p.boost?'boost':''}">
+    <div><div class="top"><span class="pill ${pc[p.tipo]}">${p.tipo}</span>${p.boost?'<span class="bflag">impulsionado</span>':''}<span class="tema">${p.tema}</span><span style="font-size:10px;color:var(--mute)">${p.data}</span></div><div class="txt">${p.desc}…</div><a class="lk" href="${p.link}" target="_blank">ver post ↗</a></div>
+    <div class="met"><div class="big">+${p.seg}</div><div class="lbl">seguidores</div><div class="sm">${fmtK(p.alcance)} alcance · ${p.compart} compart.</div></div>
+  </div>`).join('');
+
+  document.getElementById('v-mes').innerHTML=`
+    <div class="mhead"><h2>Conteúdo · <span>${m.label}</span></h2></div>
+    <div class="notebox ${m.nota[0]}">${m.nota[1]}</div>
+    <div class="kpis">${kpis}</div>
+    <div class="seyebrow"><span class="n">▸</span> Análise do mês</div>
+    <div class="icard"><div class="ilist">${analise}</div></div>
+    <div class="seyebrow"><span class="n">●</span> Destaques do mês, posts que mais cresceram</div>
+    <div class="t10">${top}</div>
+    <div class="tabnote" style="margin-top:14px">Posts marcados como <b>impulsionado</b> tiveram verba; os demais são alcance orgânico.</div>`;
+}
+
+// ====== nav ======
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  const v=b.dataset.v;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  if(v==='geral'){document.getElementById('v-geral').classList.add('active');document.getElementById('hTag').textContent='Fev a 24 Jun 2026';document.getElementById('tabNote').textContent='Período completo. A tese: o que cresce o perfil não é alcance, é especificidade.';}
+  else{document.getElementById('v-mes').classList.add('active');mes(v);const m=D.monthly.find(x=>x.key===v);document.getElementById('hTag').textContent=m.tag;document.getElementById('tabNote').textContent='Detalhe do mês, métricas, análise e destaques.';}
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+// ====== charts ======
+const GREEN='#00CA9E',GREEND='#00a884',INK='#0D0D0D',MUTE='#6b7280',GRAY='#cbd5d1';
+Chart.defaults.color=MUTE;Chart.defaults.font.family="'Poppins',sans-serif";Chart.defaults.font.size=11;
+const TT={backgroundColor:INK,titleColor:'#fff',bodyColor:'#c3cac7',padding:11,cornerRadius:9};
+function renderChartSeg(){
+  const c=document.getElementById('chSeg');if(!c)return;
+  const ex=Chart.getChart(c);if(ex)ex.destroy();
+  new Chart(c,{type:'bar',data:{labels:D.monthly.map(m=>m.label),datasets:[
+    {label:'Orgânico',data:D.monthly.map(m=>m.seg_org),backgroundColor:GREEN,borderRadius:5,stack:'s'},
+    {label:'Impulsionado',data:D.monthly.map(m=>m.seg_boost),backgroundColor:GRAY,borderRadius:5,stack:'s'}
+  ]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{labels:{usePointStyle:true,pointStyle:'circle',padding:12}},tooltip:{...TT,callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+' seg'}}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,grid:{color:'rgba(13,13,13,.05)'}}}}});
+}
+geral();
+</script>
+</body>
+</html>
